@@ -16,6 +16,9 @@ of the build.
 
 The product's own public pages are at [tnc-usa.com/modules](https://tnc-usa.com/modules).
 
+The pictures on this page are of Armored Eagle, an armored carrier I made up to show the product. Every
+person, store, ATM owner and figure in them is invented.
+
 ## How it came about
 
 I first built the crew's app, the control room and the cash handover as low-code apps for a cash
@@ -33,6 +36,10 @@ that was never scanned off is named for the crew to answer, and a scan made afte
 both sides to sign again. ATM returns come in the same way. A supervisor's board shows every route of
 the day, a screen on the wall shows the counts to the whole room, and a terminal at the door takes
 over when a phone cannot read a seal.
+
+![The vault's screen with five routes and their bag counts, beside the crewman's phone showing five bags still in the truck](images/boxroom.png)
+
+*The box room's screen (this carrier calls it the vault) and the crewman's phone, at the same moment. He has scanned 8 of the 13 bags on route NSH-R01 off the truck, and 6 of them have been received inside.*
 
 The low-code field app syncs on an interval, so a scan crosses devices only after two sync cycles,
 which makes a live shared tally impossible by design rather than by configuration. I built the
@@ -52,6 +59,10 @@ it. The split came from testing on real slips: the model read them well and mixe
 which. Nearly all of the first version's bill was the model's own reasoning rather than the
 photographs, so every read now stores what it used.
 
+<img src="images/boxroom-atm-visit.png" width="560" alt="Two phone screens of an ATM visit: the slips to photograph, and the form for the notes loaded and removed">
+
+*One ATM visit: the slips to photograph, then the crew's own count, which is compared with what the slips say.*
+
 ## BagBoss™
 
 The crew's app for the whole working day. Each person checks in with their own PIN and scans the
@@ -67,6 +78,10 @@ person who made it.
 This one began as a low-code app. ATM crews already work on the new product, and the rest of the
 crew's day is moving over, with both running side by side until the switch.
 
+![Three phone screens: the crew's menu, the day's pickups, and a client signing for a sealed bag](images/bagboss.png)
+
+*The menu, the day's pickups, and a client signing for the bag that has just been scanned.*
+
 ## CashCentre
 
 The control room, where the office runs the day from the first load to the ledger. The home screen
@@ -80,6 +95,10 @@ shown, the words, language, currency and colors on the screens, and the keys tha
 own systems read its data.
 
 This one began as a low-code app too.
+
+![The control room's home screen with the day's counts and a progress bar for each route](images/cashcentre.png)
+
+*The home screen a little after noon, with 31 of the day's 38 pickups collected.*
 
 ## ATM Operations
 
@@ -95,11 +114,19 @@ customer is one configuration row instead of a rebuild. Building it surfaced a l
 the incumbent reports had been quietly reproducing, records attributed to the wrong customer in both
 directions. The pattern is in [d1-etl-upsert.js](../code-samples/d1-etl-upsert.js).
 
+![The ATM dashboard with a week of orders counted by outcome and by route](images/atm-operations.png)
+
+*A week of orders for one owner of ATMs. The plus beside a count opens the orders behind it.*
+
 ## MySafe™
 
 For the store rather than the carrier. The people at the site announce each sealed bag as it goes into
 the safe: they scan or key its number, enter the amount and confirm with their own PIN. A manual drop
 safe needs no new hardware for it. It is the newest of the six.
+
+![Three phone screens: a deposit being entered, the declaration confirmed with a PIN, and the confirmation](images/mysafe.png)
+
+*A cafe announces a deposit: the amounts, the declaration signed with a PIN, and the instruction to put the bag in the safe.*
 
 ## Cash handover
 
