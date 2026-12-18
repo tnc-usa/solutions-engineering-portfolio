@@ -6,6 +6,33 @@ platforms fed by scheduled ETL, AI wired into live products behind real cost con
 optimization on Google Cloud Fleet Routing, and mobile capture for crews in the field. Across
 everything I have built, the software has served more than 10,000 sites, 140 routes and 150 vehicles.
 
+## The systems, by name
+
+**[Cash eMotion™](systems/cash-emotion.md)** is my company's product for armored car operators: six
+web apps and a developer portal on one sign-in, live and in daily use in South Africa.
+
+| App | What it does |
+|---|---|
+| [BoxRoom™](systems/cash-emotion.md#boxroom) | One live count of every sealed bag when a truck comes back to base, on every screen in under a second. The ATM crew works its route in it too. |
+| [BagBoss™](systems/cash-emotion.md#bagboss) | The crew's working day on a phone: every load, pickup and delivery scanned and signed for, with or without a signal. |
+| [CashCentre](systems/cash-emotion.md#cashcentre) | The control room: the day's sites, orders, route sheets and ledger. |
+| [ATM Operations](systems/cash-emotion.md#atm-operations) | A dashboard and a partner portal over a data warehouse of its own. |
+| [MySafe™](systems/cash-emotion.md#mysafe) | For the retailer, whose staff announce each sealed bag as it goes into the safe. |
+| [Cash handover](systems/cash-emotion.md#cash-handover) | On a tablet at the cash center: each seal scanned as it changes hands, and both sides sign. |
+| [Developer portal](systems/cash-emotion.md#developer-portal) | A partner describes the data it needs in plain English and gets an endpoint that serves that and nothing else. |
+
+The others, each with its own page or writeup:
+
+| System | What it is |
+|---|---|
+| [NewRoots USA](systems/newroots-usa.md) | Seven tools for people settling in the US, live. |
+| [Route planning for cash-in-transit](writeups/01_route_optimization.md) | Daily plans for crews and vehicles on Google Cloud, under NDA and described in general terms. |
+| [FLOW](writeups/08_bali_pools_erp.md) | The ERP system and the technician's app that my own pool company ran on. |
+| [A betting assistant that never places a bet](systems/betting-assistant.md) | A personal tool, run live in September 2026 and now mothballed. |
+| [Thirteen low-code apps](writeups/02_engineering_discipline_lowcode.md) | For five businesses and my own company. I have since rebuilt three of them as web apps of Cash eMotion. |
+
+## How I came to build them
+
 The stack follows the problem. I have shipped on edge compute, on Google Cloud, and on
 low-code where low-code genuinely fits, and the interesting engineering is nearly always in
 knowing which of those a given layer actually needs.
@@ -24,70 +51,26 @@ under an NDA and is described only in general terms.
 
 ## Systems I have built
 
-**Cash eMotion™, one product for armored car operators** (live,
-[tnc-usa.com/modules](https://tnc-usa.com/modules))
-Since November 2026 the next three systems are parts of one product, beside the crew's phone app and
-the office's control room. A capture made with no signal stays on the phone and goes out later as the
-person who made it. Each person signs with their own PIN and sees only the modules, depots and routes
-granted to them. A new customer, depot or reason code is a row of data. One codebase serves two
-regions: the address a customer signs in at picks its databases, files and live objects, in Western
-Europe or the United States, and the data stays there. The whole screen reads in English or Spanish.
-ATM crews already work on it, and the rest of the crew's day is moving over from the low-code app,
-with both running side by side until the switch.
+**Cash eMotion™, one product for armored car operators** (live; [its page here](systems/cash-emotion.md),
+[its public pages](https://tnc-usa.com/modules))
+The bag count is a Cloudflare Worker with one Durable Object per depot per day, so a scan on any device
+lands on every other screen in under a second. The ATM dashboard reads a D1 warehouse fed by a
+ten-minute cron ETL, because the source it reports on deletes its own history after 30 days. A Google
+Gemini vision model copies out the slips crews photograph, and ordinary code works out what each figure
+means and checks it. One codebase serves two regions, each customer's data stays in its own, and a new
+customer is a row of data. The page says what each app does and why it is built that way.
 
-**Real-time reconciliation at depot handover** (`boxroom`, a module of the above, live)
-Two people counting the same sealed bags on two devices, with no shared view between them.
-The existing field app syncs on an interval, so a scan crosses devices only after two sync
-cycles, which makes a live shared tally impossible by design rather than by configuration.
-Built the reconciliation layer as a Cloudflare Worker with one Durable Object per depot per
-day: colocated SQLite, WebSocket Hibernation, and an offline-capable PWA with a replay queue.
-A scan on any device lands on every other screen in under a second. For the first customer the
-field app stayed where it was and is still the system of record, updated through an async
-write-back. A new customer needs no field app of its own, because the product keeps its own records.
+**NewRoots USA** (live at [newroots.tnc-usa.com](https://newroots.tnc-usa.com); [its page here](systems/newroots-usa.md))
+A PWA with seven tools for people settling in the US, localized across 24 origin countries and built
+with AI agents. Its one AI tool ran on the Anthropic Claude API through a Worker with a hard daily
+spend cap, rate limiting and caching, and is switched off for now. Twice the right answer was to take
+the model out, for a bundled dataset and for static files.
 
-**ATM operations warehouse and partner portal** (`atmops`, a module of the above, live)
-Reporting sat on a hosted BI tool reading a source system that hard-deletes its own history
-on a rolling 30-day window, so there is no backfill and no trend beyond a month. Moved the
-analytical store off the source entirely: Cloudflare Worker plus D1, a ten-minute cron ETL,
-and the incumbent bucket logic ported rather than re-derived. Multi-tenant from the first
-commit, so a second customer is one configuration row instead of a rebuild. Building it
-surfaced a live cross-tenant fault the incumbent reports had been quietly reproducing,
-records attributed to the wrong customer in both directions.
-
-**Reading the slips crews photograph** (a part of the same product, live)
-The slip a machine prints goes into the sealed bag, and from then on the photograph is the only
-copy. A Google Gemini vision model copies out the printed lines while the person is still there and
-can take a better picture. Ordinary code then works out what each figure means and checks it. The
-split came from testing on real slips: the model read them well and mixed up which figure was which.
-Nearly all of the first version's bill was the model's own reasoning rather than the photographs, so
-every read now stores what it used.
-
-**NewRoots USA** (live at [newroots.tnc-usa.com](https://newroots.tnc-usa.com))
-A PWA with seven tools for people settling in the US, localized across 24 origin countries and
-built with AI agents. Hand-built vanilla-JS front end on Cloudflare Pages. Its one AI tool, a guide
-to American terms, ran on the Anthropic Claude API through a Worker that keeps the key server-side,
-with Turnstile bot verification, a hard daily spend cap, per-IP rate limiting, input validation, KV
-response caching and graceful degradation. It is switched off for now; the other six tools do not
-use a model. Twice the right answer was to take the model out. A bundled 40,000-ZIP dataset does the sales-tax
-arithmetic client-side instead: free, instant, and impossible to get wrong. And the driving
-rules moved from a runtime AI call to authored static files, one per country, once a
-token-heavy language proved unable to finish inside the Worker's time limit: a Greek lookup
-went from three failed 26-second attempts to 43 milliseconds.
-
-**A betting assistant that never places a bet** (`betcha`, run live in September 2026, now mothballed)
-A personal tool for my own sports betting in Tennessee, where it is licensed. It reads prices
-from a licensed odds aggregator, removes the bookmaker's margin from a sharp reference price,
-flags the lines a sportsbook has mispriced against that consensus, sizes the stake by
-fractional Kelly, keeps the ledger, grades each bet from the scores, and records closing line
-value, which is the measure of whether the process works. Human-in-the-loop is the design:
-nothing in it logs in to a sportsbook or places a wager, and I placed every bet by hand. A
-Cloudflare Worker with D1, four cron jobs and a phone-first PWA; bet slips read from a
-screenshot by a Claude vision model; a metered API client with a budget floor that stops
-visibly rather than falling back to anything dearer; every sport, book and threshold a
-config row. Player props were built, measured, found to carry no more edge than the main
-markets, and left switched off. I mothballed it after a week of live use, because recording
-each bet twice, once at the book and once in the app, was a chore, and I wrote the revival
-procedure down before switching anything off.
+**A betting assistant that never places a bet** (`betcha`, run live in September 2026, now mothballed;
+[its page here](systems/betting-assistant.md))
+A personal tool for my own sports betting in Tennessee, where it is licensed. It compares prices, flags
+the lines a sportsbook has mispriced, sizes the stake, keeps the ledger and grades each bet from the
+scores. I placed every bet by hand, and nothing in it can place one.
 
 **Route optimization for cash-in-transit** (under NDA, described in general terms)
 A cloud optimizer returns an ordered list of stops, not a schedule an operation can run.
@@ -110,8 +93,9 @@ monitoring and settlement behind them; alarm monitoring for a smart-safe manufac
 the field; daily planning for a regional cash-in-transit operator; a pool company's ERP; and a
 dumpster rental company's orders. The carrier's five apps share one backend and are still in use.
 Low-code was a good way to put crews on handsets. It was the wrong call for real-time state, for
-analytics, and for anything an external party has to reach, which is why the systems at the top are
-not built on it, and why the crew's app is moving to Cloudflare as well.
+analytics, and for anything an external party has to reach. I have since rebuilt the crew app, the
+control room and the handover on Cloudflare, as web apps of Cash eMotion, and the ATM dashboard there
+replaced hosted reports.
 
 **[tnc-usa.com](https://www.tnc-usa.com)**
 The TNC Software LLC site, written for independent armored car operators: what the software does, a

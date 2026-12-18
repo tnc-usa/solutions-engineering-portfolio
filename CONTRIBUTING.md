@@ -22,6 +22,8 @@ Concretely, when you rewrite a shared file, especially `README.md`:
   rewrite that quietly deletes the pre-sales and founder-operator material has damaged the portfolio
   even if every sentence it added was an improvement.
 - Rewriting prose into a better form is fine. Deleting a subject is not.
+- **Each system has a page in `systems/` or a writeup.** The README lists it by name and keeps a few
+  sentences about it; the detail goes on its page.
 
 ## Never assume Drive is ahead of the remote
 
