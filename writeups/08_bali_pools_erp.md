@@ -4,9 +4,9 @@ In 2016 I started a pool business with a pickup and a test kit. For the first st
 business. I did the diagnosis, I found the leaks, I did the repair, and then I wrote the quote,
 took the signoff, raised the invoice, chased the payment and asked for the review.
 
-Six months in, I started writing the software. Not because I was drowning, but because I could
-already see what was going to drown me. It is called FLOW, for Field, Logistics, Operations,
-Workforce, and it is the reason the business scaled at all.
+I started writing the software early. Not because I was drowning, but because I could already see
+what was going to drown me. It is called FLOW, for Field, Logistics, Operations, Workforce, and it
+is the reason the business scaled at all.
 
 By the end of that first stretch it was 6 weekly maintenance teams running multiple routes, each
 doing between 12 and 25 pools a day, 2 repair teams that moved onto refurbishments and construction
@@ -28,17 +28,17 @@ has which vehicle, who worked what hours: all of it lives in somebody's head or 
 that one person maintains and nobody else trusts.
 
 None of that is difficult. All of it is relentless. Repetition, not difficulty, is what actually
-caps a service business, and at six months I was personally doing every one of those things, which
+caps a service business, and at that stage I was personally doing every one of those things, which
 is precisely why I could see them coming.
 
 ## Build it early, or retrofit it later
 
 The timing turned out to matter more than anything I got right in the design.
 
-At six months the business was small enough that I could hold all of it in my head, and everything
-the system needed to model was in front of me, being done by me, that week. There was no archaeology
-to do and nobody to interview. When I added a table I already knew what belonged in it, because I
-had filled that information in on paper the day before.
+The business was still small enough that I could hold all of it in my head, and everything the
+system needed to model was in front of me, being done by me, that week. There was no archaeology to
+do and nobody to interview. When I added a table I already knew what belonged in it, because I had
+filled that information in on paper the day before.
 
 That window closes. By the time a service business is genuinely painful to run, the processes have
 set, people have built private workarounds, and half the knowledge you need lives with a technician
@@ -148,4 +148,4 @@ holding the business together. We sold it, with its contracts, assets and staff,
 - It did not make me better at fixing pools. It made a size possible that I could never have
   reached by trying to be everywhere myself.
 
-The best brief I have ever had for a piece of software was six months of doing the job by hand.
+The best brief I have ever had for a piece of software was doing the job by hand.
