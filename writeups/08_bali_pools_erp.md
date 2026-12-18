@@ -131,10 +131,10 @@ always the part you could not.
 
 ## Running it from somewhere else
 
-For the last 12 to 18 months of trading we ran the company remotely. That was not the goal when I
-started building. It was a consequence. Once the schedule, the field capture, the documents and
-the money all moved through one system, being physically present stopped being the thing holding
-the business together. We sold it, with its contracts, assets and staff, in October 2024.
+FLOW allowed us to manage and run the business remotely when we so pleased. That was not the goal
+when I started building. It was a consequence. Once the schedule, the field capture, the documents
+and the money all moved through one system, being physically present stopped being the thing
+holding the business together. We sold it, with its contracts, assets and staff, in October 2024.
 
 ## Honest limits
 

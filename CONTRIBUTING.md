@@ -46,8 +46,6 @@ code samples and an estate-count correction, none of which existed on Drive.
 - **Published code is Sean's own client-agnostic tooling only**, with synthetic configuration.
   Single-company applications (FLOW, the NDA client's routing and allocator, Cash Automation ledger
   logic) are described in prose writeups and never published as code.
-- **No LinkedIn links.** Sean has no LinkedIn account and never wants one. Do not add profile links
-  or article links, and do not re-add the dead ones from the repo's history.
 - Sean reviews every code sample before it goes public.
 
 ## Where the working copies live

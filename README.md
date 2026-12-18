@@ -32,7 +32,7 @@ day: colocated SQLite, WebSocket Hibernation, and an offline-capable PWA with a 
 A scan on any device lands on every other screen in under a second. The field app stayed
 where it was and remains the system of record, updated through an async write-back.
 
-**ATM operations warehouse and partner portal** (`atmops`, in delivery)
+**ATM operations warehouse and partner portal** (`atmops`, live)
 Reporting sat on a hosted BI tool reading a source system that hard-deletes its own history
 on a rolling 30-day window, so there is no backfill and no trend beyond a month. Moved the
 analytical store off the source entirely: Cloudflare Worker plus D1, a ten-minute cron ETL,
@@ -125,10 +125,11 @@ reproducible queries, and the measurement overturned the founding fixed-mileage 
   what AI-native delivery means in practice, and what it does not.
 
 - **[I built the software for a job I had done myself](writeups/08_bali_pools_erp.md)**:
-  I started a pool business with a pickup and did the diagnosis and the repairs myself, then wrote
-  the ERP and the technician's field app six months in and sold the business eight years later.
-  Why the system came first and the growth followed it, and where the line really falls between
-  the part of an expert process you can turn into a question and the part you cannot.
+  I started a pool business with a pickup and did the diagnosis and the repairs myself. I
+  designed and wrote the ERP system we ran the company on and the technician's field app, and
+  sold the business eight years later. Why the system came first and the growth followed it, and
+  where the line really falls between the part of an expert process you can turn into a question
+  and the part you cannot.
 
 - **[Shipping an AI-powered product solo: the parts that aren't the AI](writeups/09_newroots_ai_native_product.md)**:
   the operational shell around a live LLM endpoint, server-side keys, spend caps, rate limits,
@@ -167,15 +168,14 @@ configuration, no client data. See [code-samples/README.md](code-samples/README.
 - Analytical stores on D1 with scheduled ETL, multi-tenancy from the first commit, and
   reconciliation against the incumbent report before anything is switched over.
 - AI-powered products on the Anthropic Claude API: server-side proxying, hard cost caps,
-  rate limiting, response caching and bot protection, plus the judgement to say when a bundled
+  rate limiting, response caching and bot protection, plus the judgment to say when a bundled
   dataset beats a model call.
 - Production route optimization on Google Cloud Fleet Routing with a custom constraint solver
   and crew and vehicle allocator.
 - Two-way API integration, OAuth2 service accounts, webhooks, idempotent ETL, and BigQuery
   analytics over a relational model of roughly 35 tables.
-- AI-native delivery: research, prototyping, documentation and much of the build run through
-  AI agents (Claude Code, MCP-connected tools, multi-agent workflows), which compresses an
-  integration or a proof-of-value pilot from weeks to hours. Leverage, not a crutch.
+- AI-native delivery: research, prototyping, documentation and much of the build run through AI
+  agents (Claude Code, MCP-connected tools, multi-agent workflows).
 - Founder and operator: I have co-founded businesses, built the software that ran them, and
   sold them. The systems I built let owner-run companies operate remotely.
 - Pre-sales discovery, solution design, demos and proof-of-value delivery, behind a career

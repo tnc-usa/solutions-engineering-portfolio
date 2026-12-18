@@ -1,11 +1,11 @@
 # Shipping an AI-powered product solo: the parts that aren't the AI
 
-I built NewRoots USA (newroots.tnc-usa.com) to solve a small, real problem: when you move to
-the US, you spend your first months converting things. Metric to imperial, foreign clothing
-and shoe sizes, sales tax that is not on the shelf price, unfamiliar slang, different driving
-rules. It is a public, installable web app: pick where you are from, and seven tools tailor
-their answers to your origin and language across 24 locales. Two of those tools are backed
-by Anthropic's Claude API; the rest run client-side or against a data feed.
+I built NewRoots USA (newroots.tnc-usa.com) to solve a small, real problem: when you move to the
+US, you spend your first months converting things. Metric to imperial, foreign clothing and shoe
+sizes, sales tax that is not on the shelf price, unfamiliar slang, different driving rules. It is a
+public, installable web app: pick where you are from, and seven tools tailor their answers to your
+origin and language across 24 locales. One of those tools is backed by Anthropic's Claude API; the
+rest run client-side, from static files or against a data feed.
 
 The interesting part is not the model call. Wiring up an LLM is the easy ten percent. The
 other ninety percent is the shell you put around it so it can sit on the open internet,
@@ -14,9 +14,9 @@ engineering, and it is the same whatever model you call.
 
 ## The shell
 
-The front end is a hand-built vanilla-JavaScript PWA with a service worker, so the offline
-tools (units, sizes) work with no network at all. The AI tools call a single Cloudflare
-Worker that fronts the Claude API. Everything that matters lives in the Worker:
+The front end is a hand-built vanilla-JavaScript PWA with a service worker, so the offline tools
+(units, sizes) work with no network at all. The AI tool calls a single Cloudflare Worker that
+fronts the Claude API. Everything that matters lives in the Worker:
 
 - **The key never reaches the browser.** The Worker holds it; the client holds nothing.
 - **Bot verification.** Every AI call carries a Cloudflare Turnstile token, verified server
@@ -44,11 +44,11 @@ Picking the model is the easy decision. Knowing when not to reach for one is the
 
 ## The lesson I paid for: pin to the alias, not the snapshot
 
-A live AI product has a dependency most apps do not: the model itself changes. I learned this
-the direct way. Two of the three AI tools went dark while the third kept working. The cause
-was a single string: the two broken endpoints pinned a dated model snapshot, and that snapshot
-had reached its retirement date and started returning a 404 "not found". The third endpoint
-used a different, still-current model, so it was fine. The app was degrading exactly as
+A live AI product has a dependency most apps do not: the model itself changes. I learned this the
+direct way. Three tools called a model then, and two of them went dark while the third kept
+working. The cause was a single string: the two broken endpoints pinned a dated model snapshot, and
+that snapshot had reached its retirement date and started returning a 404 "not found". The third
+endpoint used a different, still-current model, so it was fine. The app was degrading exactly as
 designed, but on a failure I had not designed for.
 
 What I changed, and what I would tell anyone shipping on a hosted model:
