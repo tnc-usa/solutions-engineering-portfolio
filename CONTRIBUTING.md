@@ -6,8 +6,7 @@ Read this before you change anything here, whichever project you are working fro
 
 Several of Sean's projects publish to this repository: the job-search project
 (`NEWTONS in the USA\Resume's`, which keeps a working copy at `Sean Newton\Portfolio\` on Drive
-along with the inventory and plan), and the Cloudflare workstream (`atmops`, `cashtrace`,
-`boxroom`). More may follow.
+along with the inventory and plan), and the Cloudflare workstream. More may follow.
 
 **The rule is additive. Nothing already here gets destroyed, only enhanced.** It is a portfolio: its
 whole job is to accumulate everything Sean has built. If your project's work makes a section better,
@@ -42,9 +41,12 @@ code samples and an estate-count correction, none of which existed on Drive.
 ## Content rules
 
 - **No client data, names or figures.** One engagement is under NDA and is described only in general
-  terms ("a regional cash-in-transit operator"), never named, never with its KPI numbers.
+  terms ("a regional cash-in-transit operator"), never named, never with its KPI numbers. The only
+  figures allowed are totals across everything Sean has built, with no client beside them.
+- **Cash eMotion is TNC Software's own product, not a client**, so it may be named. It carries the TM
+  symbol where it first appears on a page.
 - **Published code is Sean's own client-agnostic tooling only**, with synthetic configuration.
-  Single-company applications (FLOW, the NDA client's routing and allocator, Cash Automation ledger
+  Single-company applications (FLOW, the NDA client's routing and allocator, another client's ledger
   logic) are described in prose writeups and never published as code.
 - Sean reviews every code sample before it goes public.
 

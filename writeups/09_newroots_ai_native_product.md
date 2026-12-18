@@ -63,7 +63,8 @@ What I changed, and what I would tell anyone shipping on a hosted model:
 
 ## Honest limits
 
-NewRoots is not finished. Monetization is scaffolding: the pricing tiers are in the UI, but no
+NewRoots is not finished. The one tool that calls a model has been switched off since December 15,
+2026. Monetization is scaffolding: the pricing tiers are in the UI, but no
 payment rail is wired up, so it earns nothing today. Full UI translation covers eight of the
 twenty-four locales; the rest fall back to English. The tax dataset is a verified community
 snapshot I refresh by hand. I would rather say that plainly than oversell it.
