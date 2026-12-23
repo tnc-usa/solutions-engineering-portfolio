@@ -33,6 +33,7 @@ The others, each with its own page or writeup:
 | [Route planning for cash-in-transit](writeups/01_route_optimization.md) | Daily plans for crews and vehicles on Google Cloud, under NDA and described in general terms. |
 | [FLOW](writeups/08_bali_pools_erp.md) | The ERP system and the technician's app that my own pool company ran on. |
 | [A betting assistant that never places a bet](systems/betting-assistant.md) | A personal tool, run live in September 2026 and now mothballed. |
+| [Three smaller tools](systems/small-tools.md) | Visit records for a companion-care service for seniors, printing from a web app to a pocket printer, and a customer system that works offline on a phone. |
 | [Thirteen low-code apps](writeups/02_engineering_discipline_lowcode.md) | For five businesses and my own company. I have since rebuilt three of them as web apps of Cash eMotion. |
 
 ## How I came to build them
