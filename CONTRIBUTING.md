@@ -47,6 +47,8 @@ code samples and an estate-count correction, none of which existed on Drive.
   figures allowed are totals across everything Sean has built, with no client beside them.
 - **Cash eMotion is TNC Software's own product, not a client**, so it may be named. It carries the TM
   symbol where it first appears on a page.
+- **TennPM is TNC Software's own product too**, so it may be named. The companies that use it, their
+  people and their homes are never named, counted or shown, and its pictures show made-up homes only.
 - **Published code is Sean's own client-agnostic tooling only**, with synthetic configuration.
   Single-company applications (FLOW, the NDA client's routing and allocator, another client's ledger
   logic) are described in prose writeups and never published as code.

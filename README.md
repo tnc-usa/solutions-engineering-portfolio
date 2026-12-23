@@ -21,6 +21,10 @@ web apps and a developer portal on one sign-in, live and in daily use in South A
 | [Cash handover](systems/cash-emotion.md#cash-handover) | On a tablet at the cash center: each seal scanned as it changes hands, and both sides sign. |
 | [Developer portal](systems/cash-emotion.md#developer-portal) | A partner describes the data it needs in plain English and gets an endpoint that serves that and nothing else. |
 
+**[TennPM](systems/tennpm.md)** is my company's product for companies that manage short-term rentals, live
+since December 2026: one web app, in English and Spanish, for the cleaning, the inspection, the supplies
+and the repairs between checkout and check-in.
+
 The others, each with its own page or writeup:
 
 | System | What it is |
@@ -59,6 +63,15 @@ ten-minute cron ETL, because the source it reports on deletes its own history af
 Gemini vision model copies out the slips crews photograph, and ordinary code works out what each figure
 means and checks it. One codebase serves two regions, each customer's data stays in its own, and a new
 customer is a row of data. The page says what each app does and why it is built that way.
+
+**TennPM, one app between checkout and check-in** (live; [its page here](systems/tennpm.md),
+[its website](https://tennpm.com))
+A web app for companies that manage short-term rentals. A home cannot be marked guest-ready while a
+standard is unanswered, a correction has no photo of the result or an urgent problem is open, and the
+server works that out from the answers it has stored rather than taking the phone's word for it.
+Inspecting, cleaning and reporting keep working with no signal, and every record gets its id on the
+phone, so what is sent twice counts once. It is a Cloudflare Worker with D1 and R2 in plain JavaScript,
+and roles, checklists and companies are rows of data, so a new customer needs no code.
 
 **NewRoots USA** (live at [newroots.tnc-usa.com](https://newroots.tnc-usa.com); [its page here](systems/newroots-usa.md))
 A PWA with seven tools for people settling in the US, localized across 24 origin countries and built
@@ -175,6 +188,9 @@ configuration, no client data. See [code-samples/README.md](code-samples/README.
 
 - Real-time coordination on Cloudflare Workers and Durable Objects: colocated SQLite,
   WebSocket Hibernation, offline-capable PWAs with replay queues, sub-second shared state.
+- Web apps for people who work on a phone, in English and Spanish, that keep working with no signal:
+  ids made on the phone, writes that can safely be sent twice, and the rules that matter decided on the
+  server.
 - Analytical stores on D1 with scheduled ETL, multi-tenancy from the first commit, and
   reconciliation against the incumbent report before anything is switched over.
 - AI inside products, on Google's Gemini and Anthropic's Claude: reading photographed
@@ -186,13 +202,14 @@ configuration, no client data. See [code-samples/README.md](code-samples/README.
   analytics.
 - AI-native delivery: research, prototyping, documentation and much of the build run through AI
   agents (Claude Code, MCP-connected tools, multi-agent workflows).
-- Founder and operator: I have co-founded businesses, built the software that ran them, and
-  sold them. The systems I built let owner-run companies operate remotely.
+- Founder and operator: I have co-founded and owned businesses and built the software that ran them. I
+  sold the most recent, a pool service company, in 2024, and its system let us run it remotely when we
+  pleased.
 - Pre-sales discovery, solution design, demos and proof-of-value delivery, behind a career
   sales record across enterprise B2B and high-net-worth markets.
 
 ## Contact
 
 Sean Newton, Tennessee, USA
-sean@tnc-usa.com · [tnc-usa.com](https://www.tnc-usa.com) ·
+sean@tnc-usa.com · [tnc-usa.com](https://www.tnc-usa.com) · [tennpm.com](https://tennpm.com) ·
 [newroots.tnc-usa.com](https://newroots.tnc-usa.com)
