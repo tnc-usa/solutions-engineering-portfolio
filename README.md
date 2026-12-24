@@ -33,7 +33,7 @@ The others, each with its own page or writeup:
 | [Route planning for cash-in-transit](writeups/01_route_optimization.md) | Daily plans for crews and vehicles on Google Cloud, under NDA and described in general terms. |
 | [FLOW](writeups/08_bali_pools_erp.md) | The ERP system and the technician's app that my own pool company ran on. |
 | [A betting assistant that never places a bet](systems/betting-assistant.md) | A personal tool, run live in September 2026 and now mothballed. |
-| [Three smaller tools](systems/small-tools.md) | Visit records for a companion-care service for seniors, printing from a web app to a pocket printer, and a customer system that works offline on a phone. |
+| [Four smaller tools](systems/small-tools.md) | Visit records for a companion-care service for seniors, printing from a web app to a pocket printer, a customer system that works offline on a phone, and a script that files my mailbox. |
 | [Thirteen low-code apps](writeups/02_engineering_discipline_lowcode.md) | For five businesses and my own company. I have since rebuilt three of them as web apps of Cash eMotion. |
 
 ## How I came to build them
@@ -119,7 +119,8 @@ product itself on the same domain. Cloudflare Pages, with a Google Apps Script l
 
 ## Concepts in exploration
 
-Not built. Research, measurement and specification only.
+Not built as products. So far they are research, measurement and specification, and in one case a test
+that can be played.
 
 **A home-services marketplace built on a binding price**
 Recurring exterior property maintenance in the US, mowing first: the price quoted is the
@@ -134,6 +135,27 @@ across traffic. The constraint removes the vehicle-routing problem: a stop is a 
 a line plus a side, so a manifest is a sort, and the service can publish a timetable rather
 than an estimated arrival. Corridor business density was measured from open map data with
 reproducible queries, and the measurement overturned the founding fixed-mileage design.
+
+**A darts scorer you talk to**
+The player says what they hit, the app keeps the score, and the television shows the board while an AI
+caller comments on the game. Ordinary code holds the score, and a language model never decides one. In
+December 2026 I built a test of one game that can be played: the players join by scanning a QR code with
+their phones, and it runs on Cloudflare Workers, Durable Objects and Workers AI. The product itself is not
+built. Behind it are a feasibility study and a catalog of darts games with their rules.
+
+**An artificial window for rooms with no daylight**
+A screen in a real window frame, run by a small computer, that shows a view and lights the room to match.
+So far there is research and two design notes: how much light a screen can give, what a maker may say
+about light and health, and who already sells one. I had started from the idea that nobody sells one at
+an ordinary price. A company in Japan does, so mine became a larger window that is bought once, with no
+subscription.
+
+**A network of small indoor farms for restaurants**
+A way to grow microgreens for nearby restaurants: one central depot sows and germinates the trays, people
+with a small indoor space finish and harvest them, and a QR code on each tray follows it from the seed to
+the kitchen. It began as lettuce grown outdoors in people's gardens. The arithmetic showed that driving
+between scattered gardens would use up the margin, so the crop and the layout changed. The one condition
+I set is that it has to be profitable and fair for everyone in it.
 
 ## Writeups
 

@@ -1,4 +1,4 @@
-# Three smaller tools
+# Four smaller tools
 
 Built in 2026 for my own company and for a business in my family.
 
@@ -25,5 +25,13 @@ what would be printed with a second, independent decoder.
 The customer records of my own company, on one Cloudflare Worker with D1 and R2, in plain JavaScript. It
 works with no signal, and a phone that has nothing new costs one database row to sync. Importing a list
 again never overwrites what I typed, and never deletes anything because the new list left it out.
+
+## Filing my own mailbox
+
+A script in Google Apps Script files the mail in my company mailbox under a set of labels every fifteen
+minutes, whether or not my computer is on. The rules are a list in Gmail's own search syntax, kept apart
+from the code. For work on the whole mailbox there is a second tool, in Python. It shows what it would
+change before it changes anything, writes each change to a log first, and can put a whole run back the
+way it was. Its access to Gmail does not let it delete a message for good. Built in October 2026.
 
 [Back to the portfolio](../README.md)
